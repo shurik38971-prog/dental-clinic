@@ -2,15 +2,15 @@
 
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/AnimatedSection";
-import { siteConfig, stats } from "@/lib/data";
+import { highlights, siteConfig } from "@/lib/data";
 import { motion } from "framer-motion";
-import { CheckCircle2, Play } from "lucide-react";
+import { CheckCircle2, Sparkles } from "lucide-react";
 import Image from "next/image";
 
 const trustPoints = [
-  "Бесплатная консультация",
-  "Гарантия до 10 лет",
-  "Без боли и страха",
+  "Индивидуальный подход",
+  "Прозрачный план лечения",
+  "Комфорт для пациента",
 ];
 
 export function Hero() {
@@ -23,16 +23,33 @@ export function Hero() {
       </div>
 
       <div className="container-wide section-padding !pb-16 !pt-8">
+        <FadeIn delay={0.05}>
+          <div className="mb-8 rounded-2xl border border-accent/15 bg-white/80 px-4 py-3 backdrop-blur-sm md:px-5">
+            <p className="text-center text-xs leading-relaxed text-ink-muted md:text-sm">
+              {siteConfig.portfolioDisclaimer}
+            </p>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+              {["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"].map(
+                (tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-border bg-white px-3 py-1 text-[11px] font-medium text-ink-muted"
+                  >
+                    {tech}
+                  </span>
+                ),
+              )}
+            </div>
+          </div>
+        </FadeIn>
+
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <FadeIn delay={0.1}>
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent-light/60 px-4 py-1.5">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-                </span>
+                <Sparkles className="h-3.5 w-3.5 text-accent" />
                 <span className="text-xs font-medium text-accent">
-                  Запись открыта — ближайший слот завтра
+                  Демо-проект для портфолио
                 </span>
               </div>
             </FadeIn>
@@ -46,26 +63,22 @@ export function Hero() {
 
             <FadeIn delay={0.3}>
               <p className="mt-6 max-w-lg text-base leading-relaxed text-ink-muted md:text-lg">
-                Премиальная стоматология для тех, кто ценит качество, комфорт
-                и прозрачность. Индивидуальный план лечения с фиксированной
-                стоимостью — без сюрпризов.
+                Концепт премиального сайта стоматологической клиники: спокойная
+                подача, понятная структура услуг и акцент на комфорте пациента.
               </p>
             </FadeIn>
 
             <FadeIn delay={0.4}>
               <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
                 <Button href={siteConfig.bookingHref} size="lg" showArrow>
-                  Записаться на консультацию
+                  Пример формы записи
                 </Button>
-                <button
-                  type="button"
-                  className="group inline-flex items-center gap-3 text-sm font-medium text-ink-muted transition-colors hover:text-ink"
+                <a
+                  href="#services"
+                  className="text-sm font-medium text-ink-muted transition-colors hover:text-ink"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-white shadow-sm transition-shadow group-hover:shadow-md">
-                    <Play className="h-4 w-4 fill-accent text-accent" />
-                  </span>
-                  Смотреть видео о клинике
-                </button>
+                  Посмотреть структуру сайта →
+                </a>
               </div>
             </FadeIn>
 
@@ -88,7 +101,7 @@ export function Hero() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-2xl shadow-ink/10 md:aspect-[3/4]">
               <Image
                 src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&q=80"
-                alt="Современный кабинет стоматологической клиники Aura Dental"
+                alt="Пример интерьера стоматологического кабинета — демо-изображение"
                 fill
                 priority
                 className="object-cover"
@@ -103,20 +116,12 @@ export function Hero() {
               transition={{ delay: 0.8, duration: 0.6 }}
               className="absolute -bottom-6 -left-4 rounded-2xl border border-border bg-white p-5 shadow-xl md:-left-8"
             >
-              <div className="flex items-center gap-4">
-                <div className="flex -space-x-2">
-                  {[1, 2, 3, 4].map((i) => (
-                    <div
-                      key={i}
-                      className="h-8 w-8 rounded-full border-2 border-white bg-accent-light"
-                    />
-                  ))}
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-ink">15 000+</p>
-                  <p className="text-xs text-ink-muted">довольных пациентов</p>
-                </div>
-              </div>
+              <p className="text-sm font-semibold text-ink">
+                Команда специалистов
+              </p>
+              <p className="text-xs text-ink-muted">
+                Пример блока доверия
+              </p>
             </motion.div>
 
             <motion.div
@@ -125,27 +130,24 @@ export function Hero() {
               transition={{ delay: 1, duration: 0.6 }}
               className="absolute -right-4 top-8 rounded-2xl border border-border bg-white p-4 shadow-xl md:-right-8"
             >
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-light">
-                  <span className="text-lg">⭐</span>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-ink">4.9 / 5.0</p>
-                  <p className="text-xs text-ink-muted">рейтинг на Яндекс</p>
-                </div>
-              </div>
+              <p className="text-sm font-semibold text-ink">
+                Современное оборудование
+              </p>
+              <p className="text-xs text-ink-muted">
+                Акцент на технологичность
+              </p>
             </motion.div>
           </FadeIn>
         </div>
 
         <FadeIn delay={0.6}>
           <div className="mt-20 grid grid-cols-2 gap-6 border-t border-border pt-12 md:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="text-center md:text-left">
-                <p className="text-3xl font-semibold tracking-tight text-ink md:text-4xl">
-                  {stat.value}
+            {highlights.map((item) => (
+              <div key={item.title} className="text-center md:text-left">
+                <p className="text-base font-semibold tracking-tight text-ink md:text-lg">
+                  {item.title}
                 </p>
-                <p className="mt-1 text-sm text-ink-muted">{stat.label}</p>
+                <p className="mt-1 text-sm text-ink-muted">{item.description}</p>
               </div>
             ))}
           </div>

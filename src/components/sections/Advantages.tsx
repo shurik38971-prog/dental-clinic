@@ -27,8 +27,8 @@ export function Advantages() {
       <div className="container-wide">
         <SectionHeading
           label="Почему мы"
-          title="Стоматология, которой доверяют"
-          description="Мы создали пространство, где медицинское мастерство сочетается с заботой о каждом пациенте."
+          title="Преимущества в понятной подаче"
+          description="Нейтральные UX-акценты, которые помогают сформировать доверие без неподтверждённых обещаний."
         />
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

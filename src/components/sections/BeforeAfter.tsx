@@ -15,8 +15,8 @@ export function BeforeAfter() {
       <div className="container-wide">
         <SectionHeading
           label="Результаты"
-          title="До и после лечения"
-          description="Реальные результаты наших пациентов. Каждый случай — индивидуальный план с прогнозируемым исходом."
+          title="Пример блока «До / После»"
+          description="Визуальный формат для демонстрации результатов лечения. Изображения — стоковые референсы, не подтверждённые клинические случаи."
         />
 
         <FadeIn>
@@ -27,7 +27,7 @@ export function BeforeAfter() {
                   <div className="relative">
                     <Image
                       src={current.before}
-                      alt={`До: ${current.title}`}
+                      alt={`Демо «до»: ${current.title}`}
                       fill
                       className="object-cover"
                       sizes="(max-width: 1024px) 50vw, 25vw"
@@ -39,7 +39,7 @@ export function BeforeAfter() {
                   <div className="relative">
                     <Image
                       src={current.after}
-                      alt={`После: ${current.title}`}
+                      alt={`Демо «после»: ${current.title}`}
                       fill
                       className="object-cover"
                       sizes="(max-width: 1024px) 50vw, 25vw"
@@ -59,9 +59,7 @@ export function BeforeAfter() {
                   {current.title}
                 </h3>
                 <p className="mt-4 text-sm leading-relaxed text-ink-muted">
-                  Результат достигнут в рамках индивидуального плана лечения с
-                  использованием премиальных материалов. Пациент отмечает
-                  естественный вид и комфорт в повседневной жизни.
+                  {current.description}
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-2">

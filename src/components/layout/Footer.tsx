@@ -7,6 +7,12 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-ink text-white">
       <div className="container-wide section-padding !pb-10 !pt-16">
+        <div className="mb-12 rounded-2xl border border-zinc-800 bg-zinc-900/50 px-5 py-4">
+          <p className="text-center text-sm leading-relaxed text-zinc-400">
+            {siteConfig.portfolioDisclaimer}
+          </p>
+        </div>
+
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
             <div className="mb-4 flex items-center gap-2.5">
@@ -16,8 +22,8 @@ export function Footer() {
               <span className="text-sm font-semibold">{siteConfig.name}</span>
             </div>
             <p className="text-sm leading-relaxed text-zinc-400">
-              Премиальная стоматология с индивидуальным подходом. Здоровая
-              улыбка начинается с доверия.
+              Демонстрационный лендинг премиальной стоматологии. Все тексты,
+              контакты и профили созданы для портфолио.
             </p>
           </div>
 
@@ -41,32 +47,18 @@ export function Footer() {
 
           <div>
             <h4 className="mb-4 text-xs font-semibold uppercase tracking-widest text-zinc-500">
-              Контакты
+              Демо-контакты
             </h4>
             <ul className="space-y-2.5 text-sm text-zinc-400">
-              <li>
-                <a
-                  href={siteConfig.phoneHref}
-                  className="transition-colors hover:text-white"
-                >
-                  {siteConfig.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="transition-colors hover:text-white"
-                >
-                  {siteConfig.email}
-                </a>
-              </li>
+              <li>{siteConfig.phone}</li>
+              <li>{siteConfig.email}</li>
               <li>{siteConfig.address}</li>
             </ul>
           </div>
 
           <div>
             <h4 className="mb-4 text-xs font-semibold uppercase tracking-widest text-zinc-500">
-              Режим работы
+              Пример расписания
             </h4>
             <p className="text-sm text-zinc-400">{siteConfig.hours}</p>
           </div>
@@ -74,16 +66,11 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-zinc-800 pt-8 md:flex-row">
           <p className="text-xs text-zinc-500">
-            © {currentYear} {siteConfig.name}. Все права защищены.
+            © {currentYear} {siteConfig.name}. Демо-проект для портфолио.
           </p>
-          <div className="flex gap-6 text-xs text-zinc-500">
-            <Link href="#" className="transition-colors hover:text-zinc-300">
-              Политика конфиденциальности
-            </Link>
-            <Link href="#" className="transition-colors hover:text-zinc-300">
-              Лицензия № ЛО-77-01-012345
-            </Link>
-          </div>
+          <p className="text-xs text-zinc-500">
+            Не является сайтом действующей медицинской организации
+          </p>
         </div>
       </div>
     </footer>

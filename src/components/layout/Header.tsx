@@ -61,14 +61,11 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-4 lg:flex">
-          <a
-            href={siteConfig.phoneHref}
-            className="text-sm font-medium text-ink-muted transition-colors hover:text-ink"
-          >
+          <span className="hidden text-sm font-medium text-ink-muted lg:inline">
             {siteConfig.phone}
-          </a>
+          </span>
           <Button href={siteConfig.bookingHref} size="sm" showArrow>
-            Записаться на консультацию
+            Пример записи
           </Button>
         </div>
 
@@ -100,18 +97,13 @@ export function Header() {
               </Link>
             ))}
             <div className="mt-6 space-y-3 border-t border-border pt-6">
-              <a
-                href={siteConfig.phoneHref}
-                className="block px-4 text-sm text-ink-muted"
-              >
-                {siteConfig.phone}
-              </a>
+              <p className="px-4 text-sm text-ink-muted">{siteConfig.phone}</p>
               <Button
                 href={siteConfig.bookingHref}
                 className="w-full"
                 onClick={() => setIsMobileOpen(false)}
               >
-                Записаться на консультацию
+                Пример записи
               </Button>
             </div>
           </nav>

@@ -14,7 +14,7 @@ export function Services() {
         <SectionHeading
           label="Услуги"
           title="Комплексная забота о вашей улыбке"
-          description="От профилактики до полной реконструкции — каждая процедура выполняется с использованием премиальных материалов и современного оборудования."
+          description="От профилактики до эстетики — карточки услуг показывают, как можно структурировать направления клиники на лендинге."
         />
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -53,7 +53,7 @@ export function Services() {
 
         <FadeIn className="mt-12 text-center">
           <Button href={siteConfig.bookingHref} variant="secondary" showArrow>
-            Записаться на консультацию
+            Пример формы записи
           </Button>
         </FadeIn>
       </div>

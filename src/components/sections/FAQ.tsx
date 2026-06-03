@@ -16,7 +16,7 @@ export function FAQ() {
         <SectionHeading
           label="FAQ"
           title="Частые вопросы"
-          description="Ответы на вопросы, которые чаще всего задают наши пациенты."
+          description="Ответы о проекте и принципах демонстрационного лендинга."
         />
 
         <div className="space-y-3">

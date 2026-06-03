@@ -3,16 +3,16 @@
 import { FadeIn } from "@/components/ui/AnimatedSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { reviews } from "@/lib/data";
-import { Quote, Star } from "lucide-react";
+import { Quote } from "lucide-react";
 
 export function Reviews() {
   return (
     <section id="reviews" className="section-padding bg-white">
       <div className="container-wide">
         <SectionHeading
-          label="Отзывы"
-          title="Истории наших пациентов"
-          description="Более 15 000 человек доверили нам свою улыбку. Вот что они говорят."
+          label="UX-сценарии"
+          title="Как сайт решает задачи пациента"
+          description="Примеры пользовательских сценариев для демонстрации логики лендинга. Это не отзывы реальных людей."
         />
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -21,27 +21,18 @@ export function Reviews() {
               <article className="relative flex h-full flex-col rounded-2xl border border-border bg-cream p-7 transition-all duration-500 hover:shadow-lg hover:shadow-ink/5">
                 <Quote className="mb-4 h-8 w-8 text-accent/30" />
 
+                <h3 className="mb-3 text-base font-semibold text-ink">
+                  {review.title}
+                </h3>
+
                 <p className="flex-1 text-sm leading-relaxed text-ink-muted md:text-base">
-                  &ldquo;{review.text}&rdquo;
+                  {review.text}
                 </p>
 
-                <div className="mt-6 flex items-center justify-between border-t border-border pt-5">
-                  <div>
-                    <p className="text-sm font-semibold text-ink">
-                      {review.name}
-                    </p>
-                    <p className="text-xs text-ink-muted">
-                      {review.age} лет · {review.service}
-                    </p>
-                  </div>
-                  <div className="flex gap-0.5">
-                    {Array.from({ length: review.rating }).map((_, i) => (
-                      <Star
-                        key={i}
-                        className="h-4 w-4 fill-amber-400 text-amber-400"
-                      />
-                    ))}
-                  </div>
+                <div className="mt-6 border-t border-border pt-5">
+                  <span className="inline-block rounded-full bg-accent-light px-3 py-1 text-xs font-medium text-accent">
+                    {review.tag}
+                  </span>
                 </div>
               </article>
             </FadeIn>

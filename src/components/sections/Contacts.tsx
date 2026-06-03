@@ -20,46 +20,40 @@ export function Contacts() {
       <div className="container-wide">
         <SectionHeading
           label="Контакты"
-          title="Запишитесь на консультацию"
-          description="Оставьте заявку — администратор свяжется с вами в течение 15 минут и подберёт удобное время."
+          title="Пример блока обратной связи"
+          description="Форма и контакты работают в демо-режиме: показывают UX записи без отправки данных."
         />
 
         <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
           <FadeIn className="lg:col-span-2">
             <div className="space-y-6">
-              <a
-                href={siteConfig.phoneHref}
-                className="group flex items-start gap-4 rounded-2xl border border-border p-5 transition-all hover:border-accent/20 hover:shadow-lg hover:shadow-accent/5"
-              >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-light text-accent transition-colors group-hover:bg-accent group-hover:text-white">
+              <div className="flex items-start gap-4 rounded-2xl border border-border p-5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-light text-accent">
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
                   <p className="text-xs font-medium uppercase tracking-wider text-ink-subtle">
-                    Телефон
+                    Телефон (демо)
                   </p>
                   <p className="mt-1 text-lg font-semibold text-ink">
                     {siteConfig.phone}
                   </p>
                 </div>
-              </a>
+              </div>
 
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="group flex items-start gap-4 rounded-2xl border border-border p-5 transition-all hover:border-accent/20 hover:shadow-lg hover:shadow-accent/5"
-              >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-light text-accent transition-colors group-hover:bg-accent group-hover:text-white">
+              <div className="flex items-start gap-4 rounded-2xl border border-border p-5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-light text-accent">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
                   <p className="text-xs font-medium uppercase tracking-wider text-ink-subtle">
-                    Email
+                    Email (демо)
                   </p>
                   <p className="mt-1 text-lg font-semibold text-ink">
                     {siteConfig.email}
                   </p>
                 </div>
-              </a>
+              </div>
 
               <div className="flex items-start gap-4 rounded-2xl border border-border p-5">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-light text-accent">
@@ -67,7 +61,7 @@ export function Contacts() {
                 </div>
                 <div>
                   <p className="text-xs font-medium uppercase tracking-wider text-ink-subtle">
-                    Адрес
+                    Адрес (демо)
                   </p>
                   <p className="mt-1 text-lg font-semibold text-ink">
                     {siteConfig.address}
@@ -84,7 +78,7 @@ export function Contacts() {
                 </div>
                 <div>
                   <p className="text-xs font-medium uppercase tracking-wider text-ink-subtle">
-                    Режим работы
+                    Режим работы (демо)
                   </p>
                   <p className="mt-1 text-sm text-ink-muted">
                     {siteConfig.hours}
@@ -101,11 +95,11 @@ export function Contacts() {
                   ✓
                 </div>
                 <h3 className="text-xl font-semibold text-ink">
-                  Заявка отправлена!
+                  Демо-форма сработала
                 </h3>
                 <p className="mt-2 max-w-sm text-sm text-ink-muted">
-                  Мы свяжемся с вами в ближайшие 15 минут для подтверждения
-                  записи.
+                  Это имитация отправки заявки. В реальном проекте здесь
+                  подключается CRM, почта или Telegram-бот.
                 </p>
               </div>
             ) : (
@@ -113,9 +107,12 @@ export function Contacts() {
                 onSubmit={handleSubmit}
                 className="rounded-3xl border border-border bg-cream p-6 md:p-8"
               >
-                <h3 className="mb-6 text-lg font-semibold text-ink">
-                  Форма записи
+                <h3 className="mb-2 text-lg font-semibold text-ink">
+                  Демо-форма записи
                 </h3>
+                <p className="mb-6 text-sm text-ink-muted">
+                  Заполните поля, чтобы увидеть сценарий подтверждения заявки.
+                </p>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
@@ -193,11 +190,10 @@ export function Contacts() {
 
                 <div className="mt-6">
                   <Button type="submit" size="lg" className="w-full sm:w-auto">
-                    Записаться на консультацию
+                    Отправить демо-заявку
                   </Button>
                   <p className="mt-3 text-xs text-ink-subtle">
-                    Нажимая кнопку, вы соглашаетесь с политикой
-                    конфиденциальности
+                    Данные не сохраняются — это демонстрация интерфейса
                   </p>
                 </div>
               </form>
@@ -206,14 +202,11 @@ export function Contacts() {
         </div>
 
         <FadeIn delay={0.3} className="mt-12">
-          <div className="overflow-hidden rounded-3xl border border-border">
-            <iframe
-              title="Карта — Aura Dental"
-              src="https://maps.google.com/maps?q=Tverskaya+12+Moscow&output=embed"
-              className="h-64 w-full md:h-80"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+          <div className="flex h-64 items-center justify-center rounded-3xl border border-dashed border-border bg-cream md:h-80">
+            <p className="max-w-md px-6 text-center text-sm text-ink-muted">
+              Здесь может быть карта проезда. В демо-версии блок оставлен как
+              placeholder для визуального баланса секции.
+            </p>
           </div>
         </FadeIn>
       </div>
